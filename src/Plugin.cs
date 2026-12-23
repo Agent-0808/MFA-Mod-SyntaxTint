@@ -62,7 +62,7 @@ namespace SyntaxTint
             _enabled = Config.Bind("general", "enabled", true, new ConfigDescription(
                 "Master switch for all wordtype coloring.",
                 null,
-                new Dictionary<string, string> { [LabelKey] = "color" }));
+                new Dictionary<string, string> { [LabelKey] = "wordtype color" }));
             _alwaysEnabled = Config.Bind("general", "always_enabled", false, new ConfigDescription(
                 "Ignore the dictionary unlock requirement and always color.",
                 null,
@@ -75,12 +75,12 @@ namespace SyntaxTint
                     [LabelKey] = "theme",
                     [ValuePrefix + "auto"] = "change",
                     [ValuePrefix + "dark"] = "dark",
-                    [ValuePrefix + "light"] = "light",
+                    [ValuePrefix + "light"] = "bright",
                 }));
             for (int i = 0; i < Wordtypes.Length; i++)
             {
-                BindColor("colors.dark", "dark", Wordtypes[i], DarkDefaults[i], DarkColors);
-                BindColor("colors.light", "light", Wordtypes[i], LightDefaults[i], LightColors);
+                BindColor("colors.dark", "dark color", Wordtypes[i], DarkDefaults[i], DarkColors);
+                BindColor("colors.light", "bright color", Wordtypes[i], LightDefaults[i], LightColors);
             }
             Config.SettingChanged += OnSettingChanged;
         }
