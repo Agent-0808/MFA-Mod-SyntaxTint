@@ -32,6 +32,8 @@ namespace SyntaxTint
 
         // 参与着色的词性，数组下标与两套默认配色一一对应
         private static readonly string[] Wordtypes = { "noun", "verb", "adj", "linkword", "num", "changeword" };
+        // ModSettings 配色行左侧的示例词，拼成「示例词 be 词性」的形式
+        private static readonly string[] Examples = { "person", "plus", "big", "and", "42", "de" };
         // 暗底配色（在 #080080 上对比度 5.9~9.5:1）
         private static readonly string[] DarkDefaults = { "#60A5FA", "#FB7185", "#4ADE80", "#C084FC", "#22D3EE", "#FBBF24" };
         // 亮底配色（在米色 #FFE6B2 上对比度均 ≥4.5:1）
@@ -79,20 +81,21 @@ namespace SyntaxTint
                 }));
             for (int i = 0; i < Wordtypes.Length; i++)
             {
-                BindColor("colors.dark", "dark color", Wordtypes[i], DarkDefaults[i], DarkColors);
-                BindColor("colors.light", "bright color", Wordtypes[i], LightDefaults[i], LightColors);
+                string label = $"{Examples[i]} be {Wordtypes[i]}";
+                BindColor("colors.dark", "dark color", Wordtypes[i], label, DarkDefaults[i], DarkColors);
+                BindColor("colors.light", "bright color", Wordtypes[i], label, LightDefaults[i], LightColors);
             }
             Config.SettingChanged += OnSettingChanged;
         }
 
-        private void BindColor(string section, string page, string wordtype, string defaultHex, Dictionary<string, Color> target)
+        private void BindColor(string section, string page, string wordtype, string label, string defaultHex, Dictionary<string, Color> target)
         {
             ConfigEntry<string> entry = Config.Bind(section, wordtype, defaultHex, new ConfigDescription(
                 $"Color for {wordtype} as RRGGBB hex; leave empty to keep the original color.",
                 null,
                 new Dictionary<string, string>
                 {
-                    [LabelKey] = wordtype,
+                    [LabelKey] = label,
                     [PageKey] = page,
                 }));
             _colorBindings[entry] = (target, defaultHex);
