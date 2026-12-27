@@ -23,7 +23,7 @@ namespace SyntaxTint
     {
         public const string Guid = "0808.messagefromaliens.syntaxtint";
         public const string Name = "SyntaxTint";
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.1";
 
         // ModSettings 约定的 ConfigDescription 标签键
         private const string LabelKey = "MessageFromAliens.Label";
@@ -205,8 +205,8 @@ namespace SyntaxTint
                 return false;
             }
             wordtype = info.wordtype[0];
-            // token、number 以及 redirect 为 token 的变体词保持原色
-            if (wordtype == "token" || wordtype == "number" || info.redirect == "token")
+            // token、number 保持原色；redirect 为 token 的隐藏变体词仍按 wordtype 着色
+            if (wordtype == "token" || wordtype == "number")
             {
                 return false;
             }
